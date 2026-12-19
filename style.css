@@ -112,3 +112,20 @@ border-radius: 6px;
 cursor: pointer;
 }
 
+#result {
+margin-top: 20px;
+padding: 15px;
+background-color: #f5eaf0;
+border-radius: 6px;
+}
+
+button:hover {
+opacity: 0.85;
+}
+
+select:focus,
+input:focus {
+outline: 2px solid #a64d73;
+}
+
+
