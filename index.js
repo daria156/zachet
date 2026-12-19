@@ -90,3 +90,18 @@ function showCatalog() {
 }
 category.addEventListener("change", showCatalog)
 checkbox.addEventListener("change", showCatalog)
+
+showNames.addEventListener("click", function() {
+
+    let filtered = showCatalog()
+
+    if (filtered.length == 0) {
+        names.innerHTML = "Оборудование не найдено"
+    } else {
+        let resultNames = filtered.map(function(item) {
+            return item.name;
+        });
+        names.innerHTML = resultNames.join(", ")
+    }
+})
+
