@@ -33,5 +33,17 @@ let product = [
         category: "Компьютеры",
         availeble: false,
         description: "Предназначен для обработки информации"
-    }, 
+    }
 ]
+
+let catalog = document.getElementById("catalog")
+let category = document.getElementById("category")
+let availeble = document.querySelector("input[type = 'checkbox']")
+
+let showNames = document.getElementById("showNames")
+let names = document.getElementById("names")
+
+let code = document.getElementById("code")
+let find = document.getElementById("find")
+let result = document.getElementById("result")
+
