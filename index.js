@@ -47,3 +47,44 @@ let code = document.getElementById("code")
 let find = document.getElementById("find")
 let result = document.getElementById("result")
 
+
+function showCatalog() {
+
+    let filtered = equipment.filter(function(item) {
+
+        return (category.value == "Все категории" || item.category == category.value)
+        && (!checkbox.checked || item.inStock);
+
+    });
+
+    catalog.innerHTML = "";
+
+    if (filtered.length == 0) {
+
+        catalog.innerHTML = "<tr><td>Оборудование не найдено</td></tr>";
+
+    } else {
+
+        filtered.forEach(function(item) {
+
+            let status = "Выдано";
+
+            if (item.inStock == true) {
+                status = "В наличии";
+            }
+
+            catalog.innerHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.code}</td>
+                    <td>${item.category}</td>
+                    <td>${status}</td>
+                </tr>
+            `;
+
+        });
+
+    }
+
+    return filtered;
+}
