@@ -20,3 +20,30 @@ header h1 {
 font-size: 30px;
 }
 
+.background {
+width: 85%;
+max-width: 1000px;
+margin: 35px auto;
+padding: 30px;
+background-color: white;
+border-radius: 12px;
+}
+
+.filters {
+display: flex;
+align-items: center;
+gap: 15px;
+margin-bottom: 25px;
+}
+
+select {
+padding: 10px;
+border: 1px solid #d5c8ce;
+border-radius: 6px;
+font-size: 14px;
+}
+
+.filters input {
+margin-left: 10px;
+}
+
