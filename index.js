@@ -53,15 +53,15 @@ function showCatalog() {
     let filtered = equipment.filter(function(item) {
 
         return (category.value == "Все категории" || item.category == category.value)
-        && (!checkbox.checked || item.inStock);
+        && (!checkbox.checked || item.inStock)
 
-    });
+    })
 
-    catalog.innerHTML = "";
+    catalog.innerHTML = ""
 
     if (filtered.length == 0) {
 
-        catalog.innerHTML = "<tr><td>Оборудование не найдено</td></tr>";
+        catalog.innerHTML = "<tr><td>Оборудование не найдено</td></tr>"
 
     } else {
 
@@ -80,11 +80,13 @@ function showCatalog() {
                     <td>${item.category}</td>
                     <td>${status}</td>
                 </tr>
-            `;
+            `
 
-        });
+        })
 
     }
 
     return filtered;
 }
+category.addEventListener("change", showCatalog)
+checkbox.addEventListener("change", showCatalog)
