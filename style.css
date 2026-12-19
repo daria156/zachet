@@ -47,3 +47,17 @@ font-size: 14px;
 margin-left: 10px;
 }
 
+table {
+width: 100%;
+border-collapse: collapse;
+margin-bottom: 25px;
+}
+
+td {
+padding: 15px;
+border-bottom: 1px solid #eadfe4;
+text-align: left;
+font-size: 14px;
+}
+
+
