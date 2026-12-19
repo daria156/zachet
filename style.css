@@ -59,5 +59,29 @@ border-bottom: 1px solid #eadfe4;
 text-align: left;
 font-size: 14px;
 }
+tr:first-child {
+background-color: #f5eaf0;
+}
+
+#showNames {
+background-color: #481c32;
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 6px;
+cursor: pointer;
+font-size: 14px;
+}
+
+#names {
+margin-top: 10px;
+color: #292329;
+}
+
+hr {
+margin-top: 10px;
+border: none;
+border-top: 1px solid #eadfe4;
+}
 
 
