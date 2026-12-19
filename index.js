@@ -105,3 +105,20 @@ showNames.addEventListener("click", function() {
     }
 })
 
+find.addEventListener("click", function() {
+
+    let searchCode = code.value
+
+    let found = equipment.find(function(item) {
+        return item.code == searchCode
+    });
+
+    if (found == undefined) {
+        result.innerHTML = "Предмет с таким кодом не найден"
+
+    } else {
+        result.innerHTML = found.name + " — " + found.description
+    }
+})
+
+
