@@ -84,4 +84,31 @@ border: none;
 border-top: 1px solid #eadfe4;
 }
 
+h3 {
+margin-top: 25px;
+margin-bottom: 15px;
+color: #481c32;
+}
+
+.search {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.search input {
+padding: 10px;
+border: 1px solid #d5c8ce;
+border-radius: 6px;
+font-size: 14px;
+}
+
+#find {
+background-color: #a64d73;
+color: white;
+border: none;
+padding: 11px 20px;
+border-radius: 6px;
+cursor: pointer;
+}
 
