@@ -122,3 +122,4 @@ find.addEventListener("click", function() {
 })
 
 
+showCatalog();
