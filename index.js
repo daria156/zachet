@@ -5,28 +5,28 @@ let product = [
         category: "Видео",
         availeble: true,
         description: "Записывает видео в высоком качестве"
-    }, 
+    },
     {
         name: "Штатив",
         code: "V-42",
         category: "Видео",
         availeble: true,
         description: "Используется для установки видеокарты"
-    }, 
+    },
     {
         name: "Микрофон",
         code: "A-24",
         category: "Аудио",
         availeble: false,
         description: "Записывает звук на карту памяти"
-    }, 
+    },
     {
         name: "Наушники",
         code: "A-15",
         category: "Аудио",
         availeble: true,
         description: "Используется для прослушивания звука"
-    }, 
+    },
     {
         name: "компьютер",
         code: "C-10",
@@ -38,7 +38,7 @@ let product = [
 
 let catalog = document.getElementById("catalog")
 let category = document.getElementById("category")
-let availeble = document.querySelector("input[type = 'checkbox']")
+let availeble = document.getElementsByTagName("input")[0]
 
 let showNames = document.getElementById("showNames")
 let names = document.getElementById("names")
@@ -50,10 +50,10 @@ let result = document.getElementById("result")
 
 function showCatalog() {
 
-    let filtered = equipment.filter(function(item) {
+    let filtered = product.filter(function(item) {
 
         return (category.value == "Все категории" || item.category == category.value)
-        && (!checkbox.checked || item.inStock)
+        && (!availeble.checked || item.availeble)
 
     })
 
@@ -67,10 +67,10 @@ function showCatalog() {
 
         filtered.forEach(function(item) {
 
-            let status = "Выдано";
+            let status = "Выдано"
 
-            if (item.inStock == true) {
-                status = "В наличии";
+            if (item.availeble == true) {
+                status = "В наличии"
             }
 
             catalog.innerHTML += `
@@ -86,40 +86,54 @@ function showCatalog() {
 
     }
 
-    return filtered;
+    return filtered
 }
+
+
 category.addEventListener("change", showCatalog)
-checkbox.addEventListener("change", showCatalog)
+availeble.addEventListener("change", showCatalog)
+
 
 showNames.addEventListener("click", function() {
 
     let filtered = showCatalog()
 
     if (filtered.length == 0) {
+
         names.innerHTML = "Оборудование не найдено"
+
     } else {
+
         let resultNames = filtered.map(function(item) {
-            return item.name;
+            return item.name
         });
+
         names.innerHTML = resultNames.join(", ")
+
     }
-})
+
+});
+
 
 find.addEventListener("click", function() {
 
     let searchCode = code.value
 
-    let found = equipment.find(function(item) {
+    let found = product.find(function(item) {
         return item.code == searchCode
-    });
+    })
 
     if (found == undefined) {
+
         result.innerHTML = "Предмет с таким кодом не найден"
 
     } else {
+
         result.innerHTML = found.name + " — " + found.description
+
     }
+
 })
 
 
-showCatalog();
+showCatalog()
